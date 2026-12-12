@@ -36,7 +36,12 @@ The first advent is a little short cus yk... Im sending it late.
 MY PRECIOUS SWEETCAKE I LOVE YOU SOOO MUCH MWAHHHHHHHHHH
 
 MERRY ADVANCED CHRISTMAS MY PRINCESS` },  // 12 Dec
-  { title: "Day two",        message: "Your message goes here." },                                        // 13
+  { title: "Day two",        message: `HAIIII MY BABYYYYYYYYY
+
+
+This is to inform you that you are cordially invited to a puzzle date with me!!!!!!!!
+
+password - monkey`, link: "https://tn.gl/1jA5_jW", linkText: "Start our puzzle date" },  // 13 Dec
   { title: "Day three",      message: "A song for you.", link: "https://open.spotify.com/", linkText: "Play our song" }, // 14
   { title: "Day four",       message: "Remember this?", photo: "photos/day4.jpg" },                       // 15
   { title: "Seven months of us", message: "Seven months of you, and I would choose you again every day.\n\n(Your anniversary letter goes here.)", photo: "photos/anniversary.jpg", coupon: "One anniversary date, your choice of everything" }, // 16
