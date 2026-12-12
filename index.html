@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>14 Days of Love and Joy</title>
+<link rel="icon" href="data:,">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    min-height: 100vh; padding: 24px 16px 48px; color: #fff7ee; text-align: center;
+    font: 17px/1.5 system-ui, sans-serif;
+    background: radial-gradient(circle at 20% 0%, #5b1a6e, transparent 55%),
+                radial-gradient(circle at 90% 20%, #8c1246, transparent 50%),
+                radial-gradient(circle at 50% 110%, #0d6b5a, transparent 55%), #140a2e;
+    background-attachment: fixed;
+  }
+  h1 { font: 700 clamp(2rem, 8vw, 3.6rem)/1.15 "Brush Script MT", "Segoe Script", cursive;
+       text-shadow: 0 0 8px #fff, 0 0 20px #ff5c9d, 0 0 42px #ff2d75; }
+  .lights { white-space: nowrap; font-size: min(1.4rem, 5vw); letter-spacing: min(.5rem, 1.2vw);margin-bottom: 8px; filter: drop-shadow(0 0 8px #ffd75e); }
+  #countdown { margin: 14px auto 26px; display: inline-block; padding: 8px 20px; border-radius: 99px;
+       background: #ffffff1a; box-shadow: 0 0 18px #ffd75e88; font-variant-numeric: tabular-nums; }
+
+  main { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px 16px; max-width: 760px; margin: auto; }
+  @media (min-width: 640px) { main { grid-template-columns: repeat(4, 1fr); } }
+
+  .door { --c: #ff2d55; --r: #ffd75e; position: relative; min-height: 140px; border: 0; border-radius: 14px; cursor: pointer;
+       font: inherit; color: #fff; background: var(--c); box-shadow: 0 0 14px var(--c), 0 0 34px var(--c), inset 0 0 24px #ffffff55; }
+  .door::before { content: ""; position: absolute; inset: 0 calc(50% - 9px); background: var(--r); box-shadow: 0 0 10px var(--r); }
+  .door::after { content: "🎀"; position: absolute; top: -20px; left: 0; right: 0; font-size: 2rem; }
+  .door span { position: relative; display: block; margin: auto; width: fit-content; max-width: 95%; padding: 2px 12px;
+       border-radius: 12px; background: #140a2ecc; }
+  .door .num { font-size: 2rem; font-weight: 800; text-shadow: 0 0 12px var(--r); }
+  .door .state { font-size: .8rem; margin-top: 6px; }
+  .door:nth-child(4n+2) { --c: #00b86b; --r: #ff5c8a; }
+  .door:nth-child(4n+3) { --c: #2f7dff; --r: #fff; }
+  .door:nth-child(4n)   { --c: #c13cff; --r: #5ef2ff; }
+  .door.locked { filter: saturate(.75) brightness(.75); }
+  .door.ready { animation: pulse 1.6s ease-in-out infinite; }
+  .door:hover, .door:focus-visible { transform: translateY(-4px); outline: 3px solid #fff; outline-offset: 3px; }
+  .door.anniversary, .door.christmas { grid-column: span 2; }
+  .door.anniversary { --c: #ffb300; --r: #ff2d75; box-shadow: 0 0 22px #ffd75e, 0 0 60px #ff2d75, inset 0 0 30px #fff9; }
+  .door.anniversary::after { content: "💖"; }
+  .door.christmas { --c: #e0102f; --r: #2ee59d; }
+  .door.christmas::after { content: "🌟"; }
+  .door.shake { animation: shake .4s; }
+  @keyframes pulse { 50% { filter: brightness(1.3); transform: scale(1.04); } }
+  @keyframes shake { 25% { transform: translateX(-7px) rotate(-2deg); } 75% { transform: translateX(7px) rotate(2deg); } }
+
+  dialog { margin: auto; width: min(92vw, 480px); max-height: 88vh; padding: 28px 22px; border: 3px solid #ffd75e; border-radius: 22px;
+       color: #3a0d2e; text-align: center; background: linear-gradient(#fffaf0, #ffe3ee); box-shadow: 0 0 30px #ffd75e, 0 0 80px #ff2d75; }
+  dialog::backdrop { background: #0a0418cc; }
+  dialog h2 { font-size: 1.6rem; color: #b3124f; }
+  dialog p { margin-top: 14px; white-space: pre-line; }
+  dialog img { max-width: 100%; margin-top: 14px; border-radius: 14px; }
+  .coupon { margin-top: 16px; padding: 14px; border: 3px dashed #b3124f; border-radius: 12px; background: #fff3c4; font-weight: 700; }
+  .btn { display: inline-block; margin-top: 18px; padding: 10px 22px; border: 0; border-radius: 99px; cursor: pointer;
+       font: inherit; color: #fff; background: #d6145f; box-shadow: 0 0 14px #ff2d75; text-decoration: none; }
+
+  .fall { position: fixed; top: -40px; pointer-events: none; z-index: 5; animation: fall linear forwards; }
+  .snow { animation-iteration-count: infinite; opacity: .7; z-index: 0; }
+  main { position: relative; z-index: 1; }
+  @keyframes fall { to { transform: translate(30px, 110vh) rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .fall { display: none; } .door { animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="lights" aria-hidden="true">🎄✨❤️✨🎁✨❤️✨🎄</div>
+<h1 id="heading"></h1>
+<p id="subtitle"></p>
+<div id="countdown"></div>
+<main id="grid"></main>
+<dialog id="gift" aria-labelledby="giftTitle"></dialog>
+
+<script>
+// ============ EDIT YOUR STUFF HERE ============
+const HEADING = "14 Days of Love and Joy";
+const SUBTITLE = "A little something every day until Christmas, just for you 💕";
+
+// One entry per door, 12 Dec to 25 Dec.
+// Optional on any door:  photo: "photos/us.jpg"   link: "https://..."   linkText: "Play our song 🎶"   coupon: "One movie night"
+const DAYS = [
+  { title: "Day one 🎄",        message: "Your message goes here." },                                   // 12 Dec
+  { title: "Day two ❄️",        message: "Your message goes here." },                                   // 13
+  { title: "Day three 🎶",      message: "A song for you.", link: "https://open.spotify.com/", linkText: "Play it 🎶" }, // 14
+  { title: "Day four 📸",       message: "Remember this?", photo: "photos/day4.jpg" },                  // 15
+  { title: "Happy 7 months 💖", message: "Seven months of you, and I would choose you again every day.\n\n(Your anniversary letter goes here.)", photo: "photos/anniversary.jpg", coupon: "One anniversary date, your choice of everything" }, // 16
+  { title: "Day six ⭐",        message: "Your message goes here." },                                   // 17
+  { title: "Day seven 🍫",      message: "A treat.", coupon: "One box of your favourite chocolates" },  // 18
+  { title: "Day eight 🕯️",      message: "Your message goes here." },                                   // 19
+  { title: "Day nine 🎬",       message: "Pick the film.", coupon: "One movie night, you choose" },     // 20
+  { title: "Day ten 🧸",        message: "Your message goes here." },                                   // 21
+  { title: "Day eleven 💌",     message: "Your message goes here." },                                   // 22
+  { title: "Day twelve 🤗",     message: "Redeem any time.", coupon: "One very long hug" },             // 23
+  { title: "Christmas Eve 🎅",  message: "Your message goes here." },                                   // 24
+  { title: "Merry Christmas, my love 🌟", message: "Your Christmas letter goes here.", photo: "photos/christmas.jpg" }, // 25
+];
+// ==============================================
+
+const ANNIVERSARY = 4, CHRISTMAS = 13;  // door positions, counting from 0
+const unlockAt = i => new Date(2026, 11, 12 + i);  // midnight on her device
+const isOpen = (i, now) => now >= unlockAt(i);
+
+// ?today=2026-12-20 previews a date, only when run from your own computer
+const local = ["", "localhost", "127.0.0.1"].includes(location.hostname);
+const fake = local && new URLSearchParams(location.search).get("today");
+const now = () => fake ? new Date(fake + "T12:00:00") : new Date();
+
+if (local) {
+  console.assert(!isOpen(0, new Date(2026, 11, 11, 23, 59)), "door 1 early");
+  console.assert(isOpen(0, new Date(2026, 11, 12)), "door 1 midnight");
+  console.assert(!isOpen(ANNIVERSARY, new Date(2026, 11, 15, 23, 59)) && isOpen(ANNIVERSARY, new Date(2026, 11, 16)), "16 Dec");
+  console.assert(isOpen(CHRISTMAS, new Date(2026, 11, 25)) && DAYS.length === 14, "25 Dec");
+}
+
+const $ = id => document.getElementById(id);
+const el = (tag, props) => Object.assign(document.createElement(tag), props);
+const dateLabel = i => unlockAt(i).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+
+let opened = [];
+try { opened = JSON.parse(localStorage.getItem("advent-opened")) || []; } catch {}
+
+$("heading").textContent = HEADING;
+$("subtitle").textContent = SUBTITLE;
+
+const doors = DAYS.map((day, i) => {
+  const door = el("button", { type: "button" });
+  door.append(el("span", { className: "num", textContent: unlockAt(i).getDate() }), el("span", { className: "state" }));
+  door.onclick = () => openDoor(i);
+  $("grid").append(door);
+  return door;
+});
+
+function render() {
+  const t = now();
+  doors.forEach((door, i) => {
+    const open = isOpen(i, t), seen = open && opened.includes(i);
+    door.className = "door" + (i === ANNIVERSARY ? " anniversary" : i === CHRISTMAS ? " christmas" : "")
+      + (open ? (seen ? "" : " ready") : " locked") + (door.classList.contains("shake") ? " shake" : "");
+    const extra = i === ANNIVERSARY ? "7 months · " : i === CHRISTMAS ? "Christmas · " : "";
+    door.lastChild.textContent = extra + (seen ? "Opened 💝" : open ? "Open me!" : "🔒 " + dateLabel(i));
+  });
+
+  const next = DAYS.findIndex((_, i) => !isOpen(i, t));
+  if (next < 0) { $("countdown").textContent = "Every gift is unlocked. Merry Christmas! 🎄"; return; }
+  let s = Math.max(0, Math.floor((unlockAt(next) - t) / 1000));
+  const d = Math.floor(s / 86400), h = Math.floor(s / 3600) % 24, m = Math.floor(s / 60) % 60;
+  $("countdown").textContent = `Next gift in ${d ? d + "d " : ""}${h}h ${m}m ${s % 60}s ⏳`;
+}
+
+function openDoor(i) {
+  if (!isOpen(i, now())) {
+    doors[i].classList.add("shake");
+    setTimeout(() => doors[i].classList.remove("shake"), 400);
+    return;
+  }
+  const day = DAYS[i], box = $("gift");
+  box.replaceChildren(el("h2", { id: "giftTitle", textContent: day.title }), el("p", { textContent: day.message }));
+  if (day.photo) box.append(el("img", { src: day.photo, alt: day.title, onerror() { this.remove(); } }));
+  if (day.coupon) box.append(el("div", { className: "coupon", textContent: "🎟️ " + day.coupon }));
+  if (day.link) box.append(el("a", { className: "btn", href: day.link, target: "_blank", rel: "noopener", textContent: day.linkText || "Open 🎁" }), el("br", {}));
+  box.append(el("button", { className: "btn", textContent: "Close 💕", onclick: () => box.close() }));
+  box.showModal();
+  box.scrollTop = 0;
+
+  if (!opened.includes(i)) opened.push(i);
+  try { localStorage.setItem("advent-opened", JSON.stringify(opened)); } catch {}
+  // Confetti goes inside the dialog so it shows above the backdrop
+  if (i === ANNIVERSARY) shower(box, ["💖", "💕", "🌹", "✨"]);
+  if (i === CHRISTMAS) shower(box, ["🎄", "🌟", "❤️", "❄️"]);
+  render();
+}
+
+function drop(parent, char, seconds, delay, extra = "") {
+  const s = el("span", { className: "fall " + extra, textContent: char, ariaHidden: "true" });
+  s.style.cssText = `left:${Math.random() * 96}vw;font-size:${12 + Math.random() * 20}px;animation-duration:${seconds}s;animation-delay:${delay}s`;
+  parent.append(s);
+  return s;
+}
+function shower(parent, chars) {
+  for (let n = 0; n < 60; n++) {
+    const s = drop(parent, chars[n % chars.length], 3 + Math.random() * 3, Math.random() * 2);
+    s.onanimationend = () => s.remove();
+  }
+}
+for (let n = 0; n < 30; n++) drop(document.body, "❄", 8 + Math.random() * 10, -Math.random() * 18, "snow");
+
+render();
+setInterval(render, 1000);
+</script>
+</body>
+</html>
