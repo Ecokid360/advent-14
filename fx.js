@@ -106,21 +106,25 @@
   // ---- Photo cards ----
   let cards = [];
   function card(img, caption, n) {
-    const c = make(440, 560), g = c.getContext("2d");
+    // The frame takes the photo's own shape, so nobody gets cropped out
+    const shape = img ? img.width / img.height : .75;
+    const pw = Math.round(shape >= 1 ? 440 : 460 * shape), ph = Math.round(shape >= 1 ? 440 / shape : 460);
+    const fw = pw + 32, fh = ph + 88, c = make(fw + 80, fh + 80), g = c.getContext("2d");
+    Object.assign(c, { frameW: fw, frameH: fh });
     g.shadowColor = n % 2 ? "#ffc857" : "#ff7aa2"; g.shadowBlur = 38; g.fillStyle = "#fff5e6";
-    g.beginPath(); g.roundRect ? g.roundRect(40, 40, 360, 480, 18) : g.rect(40, 40, 360, 480); g.fill();
+    g.beginPath(); g.roundRect ? g.roundRect(40, 40, fw, fh, 18) : g.rect(40, 40, fw, fh); g.fill();
     g.shadowBlur = 0;
-    if (img) {
-      const k = Math.max(328 / img.width, 392 / img.height), sw = 328 / k, sh = 392 / k;
-      g.drawImage(img, (img.width - sw) / 2, (img.height - sh) / 2, sw, sh, 56, 56, 328, 392);
-    } else {
-      const f = g.createLinearGradient(56, 56, 384, 448); f.addColorStop(0, "#5b2a86"); f.addColorStop(1, "#e5295f");
-      g.fillStyle = f; g.fillRect(56, 56, 328, 392);
-      g.save(); g.translate(220, 250); g.fillStyle = "#ff7aa2"; heart(g, 84); g.fillStyle = "#fff6"; dot(g, -34, -34, 13); g.restore();
-      for (let i = 0; i < 26; i++) { const size = 14 + (i * 7) % 20; g.drawImage(sprite(i % 3 ? "flake" : "star", COLORS[0]), 62 + (i * 137) % 300, 62 + (i * 89) % 360, size, size); }
+    if (img) g.drawImage(img, 56, 56, pw, ph);
+    else {
+      const f = g.createLinearGradient(56, 56, 56 + pw, 56 + ph); f.addColorStop(0, "#5b2a86"); f.addColorStop(1, "#e5295f");
+      g.fillStyle = f; g.fillRect(56, 56, pw, ph);
+      g.save(); g.translate(56 + pw / 2, 56 + ph / 2); g.fillStyle = "#ff7aa2"; heart(g, 84); g.fillStyle = "#fff6"; dot(g, -34, -34, 13); g.restore();
     }
-    g.fillStyle = "#3a1440"; g.textAlign = "center"; g.font = "700 38px 'Dancing Script', cursive";
-    g.fillText(caption, 220, 497, 330);
+    const middle = 56 + ph + 36;
+    if (caption) {
+      g.fillStyle = "#3a1440"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = "700 38px 'Dancing Script', cursive";
+      g.fillText(caption, c.width / 2, middle, pw);
+    } else { g.save(); g.translate(c.width / 2, middle); g.fillStyle = "#e5295f"; heart(g, 18); g.restore(); }
     return c;
   }
   async function prepare(photos) {
@@ -129,7 +133,7 @@
       const { src, caption } = typeof entry === "string" ? { src: entry } : entry;
       const img = new Image();
       img.src = src;
-      try { await img.decode(); return card(img, caption || "us", n); } catch { return card(null, caption || "us", n); }
+      try { await img.decode(); return card(img, caption, n); } catch { return card(null, caption, n); }
     }));
   }
 
@@ -198,8 +202,9 @@
         g.save();
         g.translate((side * 105 * size - camX) * s, (Math.sin(i * 1.9) * 25 * size - camY) * s);
         g.rotate(side * .05);
-        g.scale(s * size, s * size);
-        g.drawImage(cards[i], -220, -280);
+        const c = cards[i], zoom = s * Math.min(w * .86 / c.frameW, h * .66 / c.frameH);
+        g.scale(zoom, zoom);
+        g.drawImage(c, -c.width / 2, -c.height / 2);
         g.restore();
       }
       g.restore();

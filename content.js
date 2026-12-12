@@ -21,7 +21,21 @@ const NOTES = ["I love you, Monkey.", "You are my favourite person.", "Thinking 
 // One entry per gift, 12 Dec to 25 Dec.
 // Optional on any gift:  photo: "photos/us.jpg"   link: "https://..."   linkText: "Play our song"   coupon: "One movie night"
 const DAYS = [
-  { title: "Day one",        message: "Your message goes here." },                                        // 12 Dec
+  { title: "Day one",        message: `HAIIIII ANLIA, MY BABY, Welcome to DECEMBER!!!!
+
+With the month of December, comes the joy of love and celebration (trust)
+
+So this is a little something I have been working on for my sweetcake. Its not a lot, but I tried learning new things and wanted to make something for you cus I felt that I dont do enough.
+
+So FOR MY LOVE, THIS IS AN ADVENT CALENDAR (its a 14 day one cus curse CASE Exams, and learning is hard, and am kinda slow)
+
+My precious, my monkey, I love you so much, your my happiness, my love, AND MY EVERYTHING. Especially my monkey.
+
+The first advent is a little short cus yk... Im sending it late.
+
+MY PRECIOUS SWEETCAKE I LOVE YOU SOOO MUCH MWAHHHHHHHHHH
+
+MERRY ADVANCED CHRISTMAS MY PRINCESS` },  // 12 Dec
   { title: "Day two",        message: "Your message goes here." },                                        // 13
   { title: "Day three",      message: "A song for you.", link: "https://open.spotify.com/", linkText: "Play our song" }, // 14
   { title: "Day four",       message: "Remember this?", photo: "photos/day4.jpg" },                       // 15
