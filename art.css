@@ -1,0 +1,104 @@
+/* art.css: styles for art.js. Static poses live at the top level; every animation and transition
+   lives inside the no-preference query, so reduced-motion users get the end poses without motion. */
+:where(.art) { display: block; width: 100%; height: auto; }
+
+/* ---- Monkey: static poses ---- */
+.art-monkey .m-arms-up { opacity: 0; transform: scale(.55); transform-origin: 100px 146px; }
+.art-monkey .m-eyes-happy,
+.art-monkey .m-mouth-open { opacity: 0; }
+.art-monkey .m-mouth-open { transform-origin: 100px 132px; }
+.is-jumping .art-monkey .m-arms-up { opacity: 1; transform: none; }
+.is-jumping .art-monkey .m-arms-down,
+.is-jumping .art-monkey .m-eyes-open,
+.is-jumping .art-monkey .m-mouth-closed,
+.is-talking .art-monkey .m-mouth-closed { opacity: 0; }
+.is-jumping .art-monkey .m-eyes-happy,
+.is-jumping .art-monkey .m-mouth-open,
+.is-talking .art-monkey .m-mouth-open { opacity: 1; }
+
+/* ---- Gifts: states set on an ancestor .door ---- */
+.art-gift { overflow: visible; }
+.art-gift .g-lid { transform-origin: var(--lid-o); }
+.art-gift .g-light,
+.art-gift .g-halo,
+.art-gift .g-frost,
+.art-gift .g-snowcap,
+.art-gift .g-spark { opacity: 0; }
+.art-gift .g-spark path { transform-box: fill-box; transform-origin: center; }
+.door.locked .art-gift { filter: saturate(.7) brightness(.93); }
+.door.locked .art-gift .g-frost,
+.door.locked .art-gift .g-snowcap { opacity: 1; }
+.door.ready .art-gift .g-light,
+.door.ready .art-gift .g-halo,
+.door.ready .art-gift .g-spark { opacity: 1; }
+.door.ready .art-gift .g-glow { opacity: 0; }
+.door.seen .art-gift .g-lid { transform: translate(-3px, -16px) rotate(-9deg); }
+.door.seen .art-gift .g-light { opacity: 1; }
+.door.seen .art-gift .g-halo { opacity: .55; }
+.door.seen .art-gift .g-glow { opacity: .55; }
+.door.opening .art-gift .g-lid { transform: translate(36px, -190px) rotate(34deg); opacity: 0; }
+.door.opening .art-gift .g-light,
+.door.opening .art-gift .g-halo,
+.door.opening .art-gift .g-glow { opacity: 1; }
+.door.seen .art-gift .g-seam,
+.door.opening .art-gift .g-seam,
+.door.opening .art-gift .g-spark { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ---- Monkey: idle life ---- */
+  .art-monkey .m-breathe { transform-origin: 100px 212px; animation: art-breathe 3.6s ease-in-out infinite; }
+  .art-monkey .m-eyes-open { transform-origin: 100px 108px; animation: art-blink 5.2s infinite; }
+  .art-monkey .m-tail { transform-origin: 74px 194px; animation: art-tail 3.4s ease-in-out infinite alternate; }
+  .art-monkey .m-pom { animation: art-pom 1.7s ease-in-out infinite alternate; }
+  .art-monkey .m-arms-up { transition: transform .32s cubic-bezier(.34, 1.56, .64, 1), opacity .12s; }
+  .art-monkey .m-arms-down { transition: opacity .12s; }
+  .is-talking .art-monkey .m-mouth-open { animation: art-talk .26s ease-in-out infinite alternate; }
+  .is-jumping .art-monkey .m-eyes-open { animation: none; }
+
+  @keyframes art-breathe { 50% { transform: translateY(-1.2px) scale(1.008, 1.014); } }
+  @keyframes art-blink { 0%, 92%, 97%, 100% { transform: none; } 94.5% { transform: scaleY(.08); } }
+  @keyframes art-tail { from { transform: rotate(-5deg); } to { transform: rotate(6deg); } }
+  @keyframes art-pom { from { transform: translateY(-1px); } to { transform: translateY(2.2px); } }
+  @keyframes art-talk { from { transform: scaleY(.25); } to { transform: scaleY(1.05); } }
+
+  /* ---- Gifts ---- */
+  .art-gift .g-lid { transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
+  .door.ready .art-gift .g-lid { animation: art-wiggle 3.8s ease-in-out infinite; }
+  .door.ready .art-gift .g-seam { animation: art-seam 3.8s ease-in-out infinite; }
+  .door.ready .art-gift .g-spark path { animation: art-spark 2.8s ease-in-out infinite; }
+  .door.ready .art-gift .g-halo { animation: art-halo 3.8s ease-in-out infinite; }
+  @keyframes art-halo { 0%, 100% { opacity: .7; } 50% { opacity: 1; } }
+  .door.opening .art-gift .g-seam,
+  .door.opening .art-gift .g-spark path,
+  .door.opening .art-gift .g-halo,
+  .door.seen .art-gift .g-seam { animation: none; }
+  .door.opening .art-gift .g-lid { animation: art-lid-fly .7s cubic-bezier(.3, .7, .4, 1) both; }
+  .door.opening .art-gift .g-glow { animation: art-burst .7s ease-out both; }
+  .door.opening .art-gift .g-box { transform-origin: 100px 172px; animation: art-box-pop .7s ease-out both; }
+
+  @keyframes art-wiggle {
+    0%, 72%, 100% { transform: none; }
+    76% { transform: translateY(-5px) rotate(-3deg); }
+    81% { transform: translateY(-3px) rotate(2.5deg); }
+    86% { transform: translateY(-4px) rotate(-1.5deg); }
+    91% { transform: none; }
+  }
+  @keyframes art-seam { 0%, 70%, 100% { opacity: .55; } 80%, 88% { opacity: 1; } }
+  @keyframes art-spark { 0%, 100% { transform: scale(.2) rotate(0deg); opacity: 0; } 45% { transform: scale(1) rotate(20deg); opacity: 1; } 70% { transform: scale(.5) rotate(40deg); opacity: .6; } }
+  @keyframes art-lid-fly {
+    0% { transform: none; opacity: 1; }
+    18% { transform: translateY(4px) scale(1.04, .92); opacity: 1; }
+    45% { transform: translate(10px, -70px) rotate(12deg); opacity: 1; }
+    100% { transform: translate(36px, -190px) rotate(34deg); opacity: 0; }
+  }
+  @keyframes art-burst { 0%, 15% { opacity: 0; transform: scale(.6); } 45% { opacity: 1; transform: scale(1.15); } 100% { opacity: 1; transform: none; } }
+  @keyframes art-box-pop { 0% { transform: none; } 18% { transform: scale(1.03, .94); } 40% { transform: scale(.98, 1.04); } 65%, 100% { transform: none; } }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .art-twinkle { animation: art-twinkle 2.4s ease-in-out infinite; }
+  .art-bulb { animation: art-twinkle 3.1s ease-in-out infinite; }
+  .art-aurora { animation: art-aurora 16s ease-in-out infinite alternate; }
+  @keyframes art-twinkle { 50% { opacity: .28; } }
+  @keyframes art-aurora { from { transform: translateX(-30px); } to { transform: translate(40px, 18px); } }
+}

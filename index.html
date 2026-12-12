@@ -2,374 +2,58 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#120a2e">
 <title>Christmas Special for a Monkey</title>
 <link rel="icon" href="data:,">
-<style>
-  * { box-sizing: border-box; margin: 0; }
-  body {
-    min-height: 100vh; padding: 24px 16px 48px; color: #fff7ee; text-align: center;
-    font: 17px/1.5 system-ui, sans-serif;
-    background: radial-gradient(circle at 20% 0%, #5b1a6e, transparent 55%),
-                radial-gradient(circle at 90% 20%, #8c1246, transparent 50%),
-                radial-gradient(circle at 50% 110%, #0d6b5a, transparent 55%), #140a2e;
-    background-attachment: fixed;
-  }
-  h1 { font: 700 clamp(2rem, 8vw, 3.6rem)/1.15 "Brush Script MT", "Segoe Script", cursive;
-       text-shadow: 0 0 8px #fff, 0 0 20px #ff5c9d, 0 0 42px #ff2d75; }
-  .lights { white-space: nowrap; font-size: min(1.4rem, 5vw); letter-spacing: min(.5rem, 1.2vw);margin-bottom: 8px; filter: drop-shadow(0 0 8px #ffd75e); }
-  #countdown { margin: 14px auto 26px; display: inline-block; padding: 8px 20px; border-radius: 99px;
-       background: #ffffff1a; box-shadow: 0 0 18px #ffd75e88; font-variant-numeric: tabular-nums; }
-
-  main { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px 16px; max-width: 760px; margin: auto; }
-  @media (min-width: 640px) { main { grid-template-columns: repeat(4, 1fr); } }
-
-  .door { --c: #ff2d55; --r: #ffd75e; position: relative; min-height: 140px; border: 0; border-radius: 14px; cursor: pointer;
-       font: inherit; color: #fff; background: var(--c); box-shadow: 0 0 14px var(--c), 0 0 34px var(--c), inset 0 0 24px #ffffff55; }
-  .door::before { content: ""; position: absolute; inset: 0 calc(50% - 9px); background: var(--r); box-shadow: 0 0 10px var(--r); }
-  .door::after { content: "🎀"; position: absolute; top: -20px; left: 0; right: 0; font-size: 2rem; }
-  .door span { position: relative; display: block; margin: auto; width: fit-content; max-width: 95%; padding: 2px 12px;
-       border-radius: 12px; background: #140a2ecc; }
-  .door .num { font-size: 2rem; font-weight: 800; text-shadow: 0 0 12px var(--r); }
-  .door .state { font-size: .8rem; margin-top: 6px; }
-  .door:nth-child(4n+2) { --c: #00b86b; --r: #ff5c8a; }
-  .door:nth-child(4n+3) { --c: #2f7dff; --r: #fff; }
-  .door:nth-child(4n)   { --c: #c13cff; --r: #5ef2ff; }
-  .door.locked { filter: saturate(.75) brightness(.75); }
-  .door.ready { animation: pulse 1.6s ease-in-out infinite; }
-  .door:hover, .door:focus-visible { transform: translateY(-4px); outline: 3px solid #fff; outline-offset: 3px; }
-  .door.anniversary, .door.christmas { grid-column: span 2; }
-  .door.anniversary { --c: #ffb300; --r: #ff2d75; box-shadow: 0 0 22px #ffd75e, 0 0 60px #ff2d75, inset 0 0 30px #fff9; }
-  .door.anniversary::after { content: "💖"; }
-  .door.christmas { --c: #e0102f; --r: #2ee59d; }
-  .door.christmas::after { content: "🌟"; }
-  .door.shake { animation: shake .4s; }
-  @keyframes pulse { 50% { filter: brightness(1.3); transform: scale(1.04); } }
-  @keyframes shake { 25% { transform: translateX(-7px) rotate(-2deg); } 75% { transform: translateX(7px) rotate(2deg); } }
-
-  dialog { margin: auto; width: min(92vw, 480px); max-height: 88vh; padding: 28px 22px; border: 3px solid #ffd75e; border-radius: 22px;
-       color: #3a0d2e; text-align: center; background: linear-gradient(#fffaf0, #ffe3ee); box-shadow: 0 0 30px #ffd75e, 0 0 80px #ff2d75; }
-  dialog::backdrop { background: #0a0418cc; }
-  dialog h2 { font-size: 1.6rem; color: #b3124f; }
-  dialog p { margin-top: 14px; white-space: pre-line; }
-  dialog img { max-width: 100%; margin-top: 14px; border-radius: 14px; }
-  .coupon { margin-top: 16px; padding: 14px; border: 3px dashed #b3124f; border-radius: 12px; background: #fff3c4; font-weight: 700; }
-  .btn { display: inline-block; margin-top: 18px; padding: 10px 22px; border: 0; border-radius: 99px; cursor: pointer;
-       font: inherit; color: #fff; background: #d6145f; box-shadow: 0 0 14px #ff2d75; text-decoration: none; }
-
-  .fall { position: fixed; top: -40px; pointer-events: none; z-index: 5; animation: fall linear forwards; }
-  .snow { animation-iteration-count: infinite; opacity: .7; z-index: 0; }
-  main { position: relative; z-index: 1; }
-  @keyframes fall { to { transform: translate(30px, 110vh) rotate(360deg); } }
-
-  #gift[open] { animation: pop .35s cubic-bezier(.2, 1.6, .4, 1); }
-  @keyframes pop { from { transform: scale(.3) rotate(-8deg); } }
-  [hidden] { display: none !important; }
-  .burst { position: fixed; pointer-events: none; z-index: 30; }
-
-  #jungle { position: relative; z-index: 2; max-width: 560px; height: 170px; margin: 0 auto 18px; }
-  .tree { position: absolute; bottom: 0; transform: translateX(-50%); font-size: 3.4rem; filter: drop-shadow(0 0 12px #2ee59d); }
-  #monkey { position: absolute; bottom: 34px; width: 84px; padding: 0; border: 0; background: none; cursor: pointer;
-       transform: translateX(-50%); transition: left .7s ease-in-out; filter: drop-shadow(0 0 10px #ffd75e); }
-  #monkey svg { display: block; width: 100%; }
-  #monkey.hop svg { animation: hop .7s; }
-  @keyframes hop { 50% { transform: translateY(-48px) rotate(-12deg); } }
-  #bubble { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); white-space: nowrap; padding: 3px 12px;
-       border-radius: 99px; font: 700 .9rem system-ui, sans-serif; color: #b3124f; background: #fff; box-shadow: 0 0 14px #ff5c9d; }
-
-  #note { position: fixed; z-index: 10; left: 50%; bottom: 18px; transform: translateX(-50%); width: max-content; max-width: 90vw;
-       padding: 12px 20px; border: 2px solid #ffd75e; border-radius: 99px; cursor: pointer; font: inherit; color: #3a0d2e;
-       background: #fff0f6; box-shadow: 0 0 24px #ff2d75; animation: note .5s cubic-bezier(.2, 1.6, .4, 1); }
-  @keyframes note { from { transform: translateX(-50%) translateY(120px) scale(.5); } }
-
-  #replay { margin-top: 36px; position: relative; z-index: 1; }
-  #intro { width: 100%; height: 100%; max-width: none; max-height: none; padding: 0; border: 0; border-radius: 0; overflow: hidden;
-       color: #fff; background: radial-gradient(circle, #5b1a6e, #140a2e 70%); box-shadow: none; }
-  #scene { position: absolute; inset: 0; perspective: 700px; overflow: hidden; }
-  #world { position: absolute; inset: 0; transform-style: preserve-3d; }
-  .shot { position: absolute; left: 50%; top: 50%; width: min(72vw, 420px); height: min(60vh, 520px); object-fit: cover;
-       border: 6px solid #fff; border-radius: 18px; box-shadow: 0 0 40px #ff2d75, 0 0 90px #ffd75e; }
-  div.shot { display: grid; place-items: center; font-size: 6rem; background: linear-gradient(135deg, #ff5c9d, #7b2ff7); }
-  #start { position: absolute; inset: 0; margin: auto; width: fit-content; height: fit-content; font-size: 1.3rem; z-index: 2; }
-  #skip { position: absolute; right: 14px; bottom: 14px; z-index: 2; }
-
-  @media (prefers-reduced-motion: reduce) { .fall, .burst { display: none; } .door, #monkey svg, #gift, #note { animation: none !important; } #monkey { transition: none; } }
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="art.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="lights" aria-hidden="true">🎄✨❤️✨🎁✨❤️✨🎄</div>
-<h1 id="heading"></h1>
-<p id="subtitle"></p>
-<div id="countdown"></div>
-<div id="jungle">
-  <button id="monkey" type="button" aria-label="Click the monkey to hear it">
-    <span id="bubble">Click me! 🐵</span>
-    <svg viewBox="0 0 100 112" aria-hidden="true">
-      <path d="M66 92q30 6 24-20q-3-11-11-6" fill="none" stroke="#8a4b27" stroke-width="7" stroke-linecap="round"/>
-      <ellipse cx="50" cy="88" rx="20" ry="20" fill="#8a4b27"/><ellipse cx="50" cy="92" rx="11" ry="13" fill="#f4c99b"/>
-      <ellipse cx="37" cy="106" rx="10" ry="6" fill="#f4c99b"/><ellipse cx="63" cy="106" rx="10" ry="6" fill="#f4c99b"/>
-      <circle cx="17" cy="48" r="14" fill="#8a4b27"/><circle cx="17" cy="48" r="8" fill="#f4c99b"/>
-      <circle cx="83" cy="48" r="14" fill="#8a4b27"/><circle cx="83" cy="48" r="8" fill="#f4c99b"/>
-      <circle cx="50" cy="48" r="32" fill="#8a4b27"/>
-      <path d="M50 37c-9-13-28-3-21 12c-9 14 4 27 21 27s30-13 21-27c7-15-12-25-21-12z" fill="#f4c99b"/>
-      <circle cx="40" cy="48" r="4.5" fill="#24120a"/><circle cx="60" cy="48" r="4.5" fill="#24120a"/>
-      <circle cx="41.5" cy="46.5" r="1.5" fill="#fff"/><circle cx="61.5" cy="46.5" r="1.5" fill="#fff"/>
-      <circle cx="33" cy="58" r="4" fill="#ff7d9d"/><circle cx="67" cy="58" r="4" fill="#ff7d9d"/>
-      <path d="M39 62q11 12 22 0" fill="none" stroke="#24120a" stroke-width="3" stroke-linecap="round"/>
-      <path d="M24 27q14-30 44-22q14 6 16 24l-9-6l-4 3q-24-8-47 1z" fill="#e0102f"/>
-      <path d="M23 29q27-13 54-1" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/><circle cx="84" cy="30" r="7" fill="#fff"/>
-    </svg>
-  </button>
-</div>
-<main id="grid"></main>
-<button id="replay" type="button" class="btn">✨ Replay the magic</button>
+<div id="backdrop" aria-hidden="true"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div id="vine" aria-hidden="true"></div>
+
+<header>
+  <h1><span id="titleSmall" class="eyebrow"></span> <span id="titleBig" class="script"></span></h1>
+  <p id="subtitle"></p>
+  <div id="countdown" role="timer"></div>
+  <p id="countLabel"></p>
+</header>
+
+<section id="stage" aria-label="The monkey among the Christmas trees">
+  <div id="trees" aria-hidden="true"></div>
+  <div id="hopper">
+    <span id="bubble" aria-live="polite">Click me!</span>
+    <button id="monkey" type="button" aria-label="Click the monkey to hear it"></button>
+  </div>
+</section>
+
+<main>
+  <h2>Fourteen little gifts</h2>
+  <div id="grid"></div>
+  <button id="replay" type="button" class="btn ghost">Replay the magic</button>
+</main>
+
 <dialog id="gift" aria-labelledby="giftTitle"></dialog>
+
 <dialog id="intro" aria-label="Opening animation">
-  <div id="scene"><div id="world"></div></div>
-  <button id="start" type="button" class="btn">Tap to open your gift 🎁</button>
-  <button id="skip" type="button" class="btn">Skip</button>
+  <div id="gate" hidden>
+    <div id="gateArt" aria-hidden="true"></div>
+    <p class="eyebrow">A special delivery</p>
+    <p class="script">for my Monkey</p>
+    <button id="start" type="button" class="btn">Tap to open your gift</button>
+  </div>
+  <button id="skip" type="button" class="btn ghost">Skip</button>
 </dialog>
 
-<script>
-// ============ EDIT YOUR STUFF HERE ============
-const HEADING = "Christmas Special for a Monkey";
-const SUBTITLE = "A little something every day until Christmas, just for you 💕";
-
-// Opening flight, in order. Drop your pictures in photos/ with these names, or change the list.
-const INTRO_PHOTOS = ["photos/intro1.jpg", "photos/intro2.jpg", "photos/intro3.jpg", "photos/intro4.jpg", "photos/intro5.jpg", "photos/intro6.jpg"];
-const MONKEY_SOUND = "audio/monkey.mp3";  // your clip; a made-up "ooh ooh" plays until it exists
-const NOTES = ["I love you, Monkey 🐵💕", "You are my favourite person ✨", "Thinking of you right now 💭❤️",
-  "You make December brighter 🎄", "Sending you one big hug 🤗", "Still crushing on you 🥰"];
-
-// One entry per door, 12 Dec to 25 Dec.
-// Optional on any door:  photo: "photos/us.jpg"   link: "https://..."   linkText: "Play our song 🎶"   coupon: "One movie night"
-const DAYS = [
-  { title: "Day one 🎄",        message: "Your message goes here." },                                   // 12 Dec
-  { title: "Day two ❄️",        message: "Your message goes here." },                                   // 13
-  { title: "Day three 🎶",      message: "A song for you.", link: "https://open.spotify.com/", linkText: "Play it 🎶" }, // 14
-  { title: "Day four 📸",       message: "Remember this?", photo: "photos/day4.jpg" },                  // 15
-  { title: "Happy 7 months 💖", message: "Seven months of you, and I would choose you again every day.\n\n(Your anniversary letter goes here.)", photo: "photos/anniversary.jpg", coupon: "One anniversary date, your choice of everything" }, // 16
-  { title: "Day six ⭐",        message: "Your message goes here." },                                   // 17
-  { title: "Day seven 🍫",      message: "A treat.", coupon: "One box of your favourite chocolates" },  // 18
-  { title: "Day eight 🕯️",      message: "Your message goes here." },                                   // 19
-  { title: "Day nine 🎬",       message: "Pick the film.", coupon: "One movie night, you choose" },     // 20
-  { title: "Day ten 🧸",        message: "Your message goes here." },                                   // 21
-  { title: "Day eleven 💌",     message: "Your message goes here." },                                   // 22
-  { title: "Day twelve 🤗",     message: "Redeem any time.", coupon: "One very long hug" },             // 23
-  { title: "Christmas Eve 🎅",  message: "Your message goes here." },                                   // 24
-  { title: "Merry Christmas, my love 🌟", message: "Your Christmas letter goes here.", photo: "photos/christmas.jpg" }, // 25
-];
-// ==============================================
-
-const ANNIVERSARY = 4, CHRISTMAS = 13;  // door positions, counting from 0
-const unlockAt = i => new Date(2026, 11, 12 + i);  // midnight on her device
-const isOpen = (i, now) => now >= unlockAt(i);
-
-// ?today=2026-12-20 previews a date, only when run from your own computer
-const local = ["", "localhost", "127.0.0.1"].includes(location.hostname);
-const fake = local && new URLSearchParams(location.search).get("today");
-const now = () => fake ? new Date(fake + "T12:00:00") : new Date();
-
-if (local) {
-  console.assert(!isOpen(0, new Date(2026, 11, 11, 23, 59)), "door 1 early");
-  console.assert(isOpen(0, new Date(2026, 11, 12)), "door 1 midnight");
-  console.assert(!isOpen(ANNIVERSARY, new Date(2026, 11, 15, 23, 59)) && isOpen(ANNIVERSARY, new Date(2026, 11, 16)), "16 Dec");
-  console.assert(isOpen(CHRISTMAS, new Date(2026, 11, 25)) && DAYS.length === 14, "25 Dec");
-}
-
-const $ = id => document.getElementById(id);
-const el = (tag, props) => Object.assign(document.createElement(tag), props);
-const dateLabel = i => unlockAt(i).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
-
-let opened = [];
-try { opened = JSON.parse(localStorage.getItem("advent-opened")) || []; } catch {}
-
-$("heading").textContent = HEADING;
-$("subtitle").textContent = SUBTITLE;
-
-const doors = DAYS.map((day, i) => {
-  const door = el("button", { type: "button" });
-  door.append(el("span", { className: "num", textContent: unlockAt(i).getDate() }), el("span", { className: "state" }));
-  door.onclick = () => openDoor(i);
-  $("grid").append(door);
-  return door;
-});
-
-function render() {
-  const t = now();
-  doors.forEach((door, i) => {
-    const open = isOpen(i, t), seen = open && opened.includes(i);
-    door.className = "door" + (i === ANNIVERSARY ? " anniversary" : i === CHRISTMAS ? " christmas" : "")
-      + (open ? (seen ? "" : " ready") : " locked") + (door.classList.contains("shake") ? " shake" : "");
-    const extra = i === ANNIVERSARY ? "7 months · " : i === CHRISTMAS ? "Christmas · " : "";
-    door.lastChild.textContent = extra + (seen ? "Opened 💝" : open ? "Open me!" : "🔒 " + dateLabel(i));
-  });
-
-  const next = DAYS.findIndex((_, i) => !isOpen(i, t));
-  if (next < 0) { $("countdown").textContent = "Every gift is unlocked. Merry Christmas! 🎄"; return; }
-  let s = Math.max(0, Math.floor((unlockAt(next) - t) / 1000));
-  const d = Math.floor(s / 86400), h = Math.floor(s / 3600) % 24, m = Math.floor(s / 60) % 60;
-  $("countdown").textContent = `Next gift in ${d ? d + "d " : ""}${h}h ${m}m ${s % 60}s ⏳`;
-}
-
-function openDoor(i) {
-  if (!isOpen(i, now())) {
-    doors[i].classList.add("shake");
-    setTimeout(() => doors[i].classList.remove("shake"), 400);
-    return;
-  }
-  const day = DAYS[i], box = $("gift");
-  box.replaceChildren(el("h2", { id: "giftTitle", textContent: day.title }), el("p", { textContent: day.message }));
-  if (day.photo) box.append(el("img", { src: day.photo, alt: day.title, onerror() { this.remove(); } }));
-  if (day.coupon) box.append(el("div", { className: "coupon", textContent: "🎟️ " + day.coupon }));
-  if (day.link) box.append(el("a", { className: "btn", href: day.link, target: "_blank", rel: "noopener", textContent: day.linkText || "Open 🎁" }), el("br", {}));
-  box.append(el("button", { className: "btn", textContent: "Close 💕", onclick: () => box.close() }));
-  box.showModal();
-  box.scrollTop = 0;
-
-  if (!opened.includes(i)) opened.push(i);
-  try { localStorage.setItem("advent-opened", JSON.stringify(opened)); } catch {}
-  // Confetti goes inside the dialog so it shows above the backdrop, after the pop-in finishes
-  setTimeout(() => {
-    explode(box, PARTY, i === ANNIVERSARY || i === CHRISTMAS ? 120 : 45);
-    if (i === ANNIVERSARY) shower(box, ["💖", "💕", "🌹", "✨"]);
-    if (i === CHRISTMAS) shower(box, ["🎄", "🌟", "❤️", "❄️"]);
-  }, 370);
-  render();
-}
-
-const PARTY = ["🌸", "💖", "🌺", "❤️", "🎄", "🌹", "🎁", "💕", "⭐", "🌷", "🔔", "🍬"];
-const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-function explode(parent, chars, count) {
-  if (calm) return;
-  for (let n = 0; n < count; n++) {
-    const s = el("span", { className: "burst", textContent: chars[n % chars.length], ariaHidden: "true" });
-    s.style.cssText = `left:50vw;top:45vh;font-size:${18 + Math.random() * 30}px`;
-    parent.append(s);
-    const angle = Math.random() * Math.PI * 2, far = (.2 + Math.random() * .6) * Math.max(innerWidth, innerHeight);
-    const x = Math.cos(angle) * far, y = Math.sin(angle) * far, spin = Math.random() * 720 - 360;
-    s.animate([
-      { transform: "translate(-50%,-50%) scale(.2)", opacity: 1 },
-      { transform: `translate(${x}px,${y}px) rotate(${spin}deg) scale(1.3)`, opacity: 1, offset: .6 },
-      { transform: `translate(${x * 1.1}px,${y + 220}px) rotate(${spin * 1.5}deg)`, opacity: 0 },
-    ], { duration: 1600 + Math.random() * 1400, easing: "cubic-bezier(.15,.8,.4,1)", fill: "forwards" })
-      .onfinish = () => s.remove();
-  }
-}
-
-// ---- Opening flight ----
-const intro = $("intro"), world = $("world");
-let flight;
-
-function buildWorld() {
-  const spots = INTRO_PHOTOS.map((src, i) => ({ src, x: i % 2 ? 150 : -150, y: i % 3 * 60 - 60, z: i * 900 }));
-  world.replaceChildren(...spots.map(({ src, x, y, z }, i) => {
-    const place = node => (node.style.transform = `translate(-50%,-50%) translate3d(${x}px,${y}px,${-z}px)`, node);
-    const img = place(el("img", { className: "shot", src, alt: "Our memory " + (i + 1) }));
-    // A missing picture becomes a festive card
-    img.onerror = () => img.replaceWith(place(el("div", { className: "shot", textContent: PARTY[i % PARTY.length] })));
-    return img;
-  }));
-  return spots;
-}
-
-function fly() {
-  $("start").hidden = true;
-  const spots = buildWorld();
-  // The camera swoops toward each picture and banks into the turn, then dives past the last one
-  const path = spots.map(({ x, y, z }, i) => ({ transform: `rotateZ(${i % 2 ? 5 : -5}deg) translate3d(${-x * .8}px,${-y}px,${z}px)` }));
-  path.unshift({ transform: "rotateZ(0deg) translate3d(0px,0px,-900px)" });
-  path.push({ transform: `rotateZ(0deg) translate3d(0px,0px,${spots.length * 900}px)` });
-  flight = world.animate(path, { duration: spots.length * 1500 + 1000, fill: "forwards" });
-  flight.onfinish = () => intro.close();
-}
-
-intro.onclose = () => {
-  flight?.cancel();
-  try { localStorage.setItem("advent-intro", "1"); } catch {}
-  scrollTo(0, 0);
-  explode(document.body, PARTY, 140);
-};
-$("start").onclick = () => { wakeAudio(); fly(); };
-$("skip").onclick = () => intro.close();
-$("replay").onclick = () => { wakeAudio(); intro.showModal(); fly(); };
-
-// ---- Monkey ----
-let audioContext;
-const monkeySound = new Audio(MONKEY_SOUND);
-function wakeAudio() {
-  audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
-  audioContext.resume();
-}
-function fakeMonkey() {
-  [0, .22, .5, .68, .86].forEach((at, i) => {
-    const osc = audioContext.createOscillator(), gain = audioContext.createGain(), t = audioContext.currentTime + at;
-    osc.type = "sawtooth";
-    osc.frequency.setValueAtTime(i < 2 ? 320 : 620, t);
-    osc.frequency.exponentialRampToValueAtTime(i < 2 ? 520 : 900, t + .14);
-    gain.gain.setValueAtTime(.12, t);
-    gain.gain.exponentialRampToValueAtTime(.001, t + .17);
-    osc.connect(gain).connect(audioContext.destination);
-    osc.start(t);
-    osc.stop(t + .18);
-  });
-}
-
-const SPOTS = [12, 37, 63, 88], monkey = $("monkey");
-let spot = 0;
-SPOTS.forEach(left => $("jungle").prepend(Object.assign(el("span", { className: "tree", textContent: "🎄", ariaHidden: "true" }), { style: `left:${left}%` })));
-function hop() {
-  spot = (spot + 1 + Math.floor(Math.random() * (SPOTS.length - 1))) % SPOTS.length;
-  monkey.style.left = SPOTS[spot] + "%";
-  monkey.classList.remove("hop");
-  void monkey.offsetWidth;  // restart the animation
-  monkey.classList.add("hop");
-}
-monkey.style.left = SPOTS[0] + "%";
-setInterval(hop, 2200);
-monkey.onclick = () => {
-  wakeAudio();
-  monkeySound.currentTime = 0;
-  monkeySound.play().catch(fakeMonkey);
-  $("bubble").textContent = "Ooh ooh! I love you 🍌";
-  explode(document.body, ["🍌", "💖", "🌸"], 30);
-};
-
-// ---- Floating love notes ----
-let noteNumber = 0;
-function popNote() {
-  if (document.hidden || document.querySelector("dialog[open]") || $("note")) return;
-  const note = el("button", { id: "note", type: "button", textContent: NOTES[noteNumber++ % NOTES.length] });
-  note.onclick = () => { explode(document.body, ["💖", "💕", "🌸"], 24); note.remove(); };
-  document.body.append(note);
-  setTimeout(() => note.remove(), 6000);
-}
-setTimeout(popNote, 5000);
-setInterval(popNote, 15000);
-
-function drop(parent, char, seconds, delay, extra = "") {
-  const s = el("span", { className: "fall " + extra, textContent: char, ariaHidden: "true" });
-  s.style.cssText = `left:${Math.random() * 96}vw;font-size:${12 + Math.random() * 20}px;animation-duration:${seconds}s;animation-delay:${delay}s`;
-  parent.append(s);
-  return s;
-}
-function shower(parent, chars) {
-  for (let n = 0; n < 60; n++) {
-    const s = drop(parent, chars[n % chars.length], 3 + Math.random() * 3, Math.random() * 2);
-    s.onanimationend = () => s.remove();
-  }
-}
-for (let n = 0; n < 30; n++) drop(document.body, "❄", 8 + Math.random() * 10, -Math.random() * 18, "snow");
-
-render();
-setInterval(render, 1000);
-
-// First visit gets the full opening; later visits go straight to the calendar
-let seenIntro = false;
-try { seenIntro = !!localStorage.getItem("advent-intro"); } catch {}
-if (!seenIntro && !calm) intro.showModal();
-</script>
+<script src="content.js"></script>
+<script src="art.js"></script>
+<script src="fx.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

@@ -1,0 +1,39 @@
+// ============ EDIT YOUR STUFF HERE ============
+// This is the only file you need to change.
+
+const TITLE_SMALL = "Christmas Special";
+const TITLE_BIG = "for a Monkey";
+const SUBTITLE = "A little something every day until Christmas, just for you.";
+const SIGNATURE = "All my love";  // the handwritten sign-off on every letter
+
+// Opening flight, in order. Put your pictures in photos/ with these names, or change the list.
+// Add a handwritten caption like this: { src: "photos/intro1.jpg", caption: "our first date" }
+const INTRO_PHOTOS = ["photos/intro1.jpg", "photos/intro2.jpg", "photos/intro3.jpg",
+                      "photos/intro4.jpg", "photos/intro5.jpg", "photos/intro6.jpg"];
+
+const MONKEY_SOUND = "audio/monkey.mp3";  // your clip; a made-up "ooh ooh" plays until it exists
+const MONKEY_SAYS = ["Ooh ooh! I love you", "Again! Again!", "You are my banana", "Come here, you", "Best girlfriend ever"];
+
+// Little love notes that drift in now and then
+const NOTES = ["I love you, Monkey.", "You are my favourite person.", "Thinking of you right now.",
+  "You make December brighter.", "Sending you one very big hug.", "Still have a crush on you."];
+
+// One entry per gift, 12 Dec to 25 Dec.
+// Optional on any gift:  photo: "photos/us.jpg"   link: "https://..."   linkText: "Play our song"   coupon: "One movie night"
+const DAYS = [
+  { title: "Day one",        message: "Your message goes here." },                                        // 12 Dec
+  { title: "Day two",        message: "Your message goes here." },                                        // 13
+  { title: "Day three",      message: "A song for you.", link: "https://open.spotify.com/", linkText: "Play our song" }, // 14
+  { title: "Day four",       message: "Remember this?", photo: "photos/day4.jpg" },                       // 15
+  { title: "Seven months of us", message: "Seven months of you, and I would choose you again every day.\n\n(Your anniversary letter goes here.)", photo: "photos/anniversary.jpg", coupon: "One anniversary date, your choice of everything" }, // 16
+  { title: "Day six",        message: "Your message goes here." },                                        // 17
+  { title: "A sweet one",    message: "A treat.", coupon: "One box of your favourite chocolates" },       // 18
+  { title: "Day eight",      message: "Your message goes here." },                                        // 19
+  { title: "Movie night",    message: "Pick the film.", coupon: "One movie night, you choose" },          // 20
+  { title: "Day ten",        message: "Your message goes here." },                                        // 21
+  { title: "Day eleven",     message: "Your message goes here." },                                        // 22
+  { title: "Hug voucher",    message: "Redeem any time.", coupon: "One very long hug" },                  // 23
+  { title: "Christmas Eve",  message: "Your message goes here." },                                        // 24
+  { title: "Merry Christmas, my love", message: "Your Christmas letter goes here.", photo: "photos/christmas.jpg" }, // 25
+];
+// ==============================================
