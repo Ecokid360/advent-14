@@ -42,7 +42,13 @@ MERRY ADVANCED CHRISTMAS MY PRINCESS` },  // 12 Dec
 This is to inform you that you are cordially invited to a puzzle date with me!!!!!!!!
 
 password - monkey`, link: "https://tn.gl/1jA5_jW", linkText: "Start our puzzle date" },  // 13 Dec
-  { title: "Day three",      message: "A song for you.", link: "https://open.spotify.com/", linkText: "Play our song" }, // 14
+  { title: "Day three",      message: `HAIIII MY LOVE,
+
+ANOTHER DAY, ANOTHER GIFT FOR MY PRINCESS, THIS ONES A BIT SPICY SO CANT PUT IT HERE (HEHEHEHE)
+
+Tell me your favourite car and the gift is yours
+
+I LOVE YOU SOOOO VERY MUCHHHH` },  // 14 Dec
   { title: "Day four",       message: "Remember this?", photo: "photos/day4.jpg" },                       // 15
   { title: "Seven months of us", message: "Seven months of you, and I would choose you again every day.\n\n(Your anniversary letter goes here.)", photo: "photos/anniversary.jpg", coupon: "One anniversary date, your choice of everything" }, // 16
   { title: "Day six",        message: "Your message goes here." },                                        // 17
