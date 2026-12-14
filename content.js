@@ -49,7 +49,17 @@ ANOTHER DAY, ANOTHER GIFT FOR MY PRINCESS, THIS ONES A BIT SPICY SO CANT PUT IT 
 Tell me your favourite car and the gift is yours
 
 I LOVE YOU SOOOO VERY MUCHHHH` },  // 14 Dec
-  { title: "Day four",       message: "Remember this?", photo: "photos/day4.jpg" },                       // 15
+  { title: "Day four",       message: `HEY BABYYYYYY
+
+AGAIN A NEW DAY NEW ADVENTURE
+
+So for this day, as you know BOTH (yes both) of us are great artisits and we love each other, and christmas is the joy of sharing.... SOOOO
+
+HERES AN INVITE TO DRAW TOGETHER!!!!
+
+Since pracs are going on, you can redeem a "One Time Ticket" to draw together 💌
+
+I LOVE YOU SOOOO MUCHHH MWAHH`, coupon: "One Time Ticket to draw together", link: "https://magma.com/d/DdyJCV4SH7#vRHAAAEQHAAA_F3d3AAAAAAA", linkText: "Draw with me" },  // 15 Dec
   { title: "Seven months of us", message: "Seven months of you, and I would choose you again every day.\n\n(Your anniversary letter goes here.)", photo: "photos/anniversary.jpg", coupon: "One anniversary date, your choice of everything" }, // 16
   { title: "Day six",        message: "Your message goes here." },                                        // 17
   { title: "A sweet one",    message: "A treat.", coupon: "One box of your favourite chocolates" },       // 18
