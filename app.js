@@ -122,6 +122,10 @@ function showLetter(i) {
     ticket.append(el("small", { textContent: "A voucher for one Monkey" }), el("strong", { textContent: day.coupon }), el("small", { textContent: "Redeem any time" }));
     card.append(ticket);
   }
+  if (day.youtube) {  // the song starts as the letter opens; some phones make her tap play once
+    card.append(el("iframe", { className: "player", title: "Song", allow: "autoplay; encrypted-media", allowFullscreen: true,
+      src: `https://www.youtube-nocookie.com/embed/${day.youtube}?autoplay=1&playsinline=1&rel=0` }));
+  }
   if (day.link) {
     const link = el("a", { className: "record", href: day.link, target: "_blank", rel: "noopener" });
     link.append(el("span", { className: "disc", ariaHidden: "true" }), el("span", { textContent: day.linkText || "Open" }));
@@ -129,6 +133,7 @@ function showLetter(i) {
   }
   card.append(el("button", { type: "button", className: "btn", textContent: "Fold it back up", onclick: () => box.close() }));
   box.replaceChildren(card);
+  box.addEventListener("close", () => box.replaceChildren(), { once: true });  // folding the letter also stops its song
   box.showModal();
   box.scrollTop = 0;
   // Above the open letter; the big days get three waves

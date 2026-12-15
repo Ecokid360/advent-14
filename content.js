@@ -19,7 +19,7 @@ const NOTES = ["I love you, Monkey.", "You are my favourite person.", "Thinking 
   "You make December brighter.", "Sending you one very big hug.", "Still have a crush on you."];
 
 // One entry per gift, 12 Dec to 25 Dec.
-// Optional on any gift:  photo: "photos/us.jpg"   link: "https://..."   linkText: "Play our song"   coupon: "One movie night"
+// Optional on any gift:  photo: "photos/us.jpg"   link: "https://..."   linkText: "Play our song"   coupon: "One movie night"   youtube: "VIDEO_ID" (plays when the gift opens)
 const DAYS = [
   { title: "Day one",        message: `HAIIIII ANLIA, MY BABY, Welcome to DECEMBER!!!!
 
@@ -60,7 +60,21 @@ HERES AN INVITE TO DRAW TOGETHER!!!!
 Since pracs are going on, you can redeem a "One Time Ticket" to draw together 💌
 
 I LOVE YOU SOOOO MUCHHH MWAHH`, coupon: "One Time Ticket to draw together", link: "https://magma.com/d/DdyJCV4SH7#vRHAAAEQHAAA_F3d3AAAAAAA", linkText: "Draw with me" },  // 15 Dec
-  { title: "Seven months of us", message: "Seven months of you, and I would choose you again every day.\n\n(Your anniversary letter goes here.)", photo: "photos/anniversary.jpg", coupon: "One anniversary date, your choice of everything" }, // 16
+  { title: "Seven months of us", message: `HAIIII MY PRINCESSSSS, MY MONKEY
+
+HAPPY 7 MONTHS TO US!!!!!!!!
+
+WE SAY THIS EVERYTHING BUT MY GOD TIME WENT BY FAST, I SWEAR TO GOD I CONFESSED LIKE 2 MONTHS AGO. ITS BEEN HALF A YEAR PLUS NOW AND ONE OF THE BEST TIMES EVER OF MY LIFE.
+
+My love, you gave me profound happiness which I hadn't discovered and so much joy to fill a lifetime. So much love which I never felt previously and everything in such a duration.
+
+Im so damn happy to meet you and be with you, and calling you my girlfriend makes me the happiest Ive ever been, Im so proud of us and I love us so much.
+
+We had our ups and downs but never ever have we stopped loving each other and I hope to keep that consistent, cus I LOVE YOU SO DAMN MUCH.
+
+As for your advent gift, heres the link below
+
+MWAH I LOVE YOU SOOOO MUCHHHH`, youtube: "igIfiqqVHtA", link: "school.html", linkText: "Open your gift" },  // 16 Dec, the anniversary
   { title: "Day six",        message: "Your message goes here." },                                        // 17
   { title: "A sweet one",    message: "A treat.", coupon: "One box of your favourite chocolates" },       // 18
   { title: "Day eight",      message: "Your message goes here." },                                        // 19
