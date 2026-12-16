@@ -75,7 +75,19 @@ We had our ups and downs but never ever have we stopped loving each other and I 
 As for your advent gift, heres the link below
 
 MWAH I LOVE YOU SOOOO MUCHHHH`, youtube: "igIfiqqVHtA", link: "school.html", linkText: "Open your gift" },  // 16 Dec, the anniversary
-  { title: "Day six",        message: "Your message goes here." },                                        // 17
+  { title: "Day six",        message: `HEYYYY MAH PRINCESSSSSSS
+
+I LOVE YOU SOOOO MUCH AND ITS A NEW DAY WITH A NEW ADVENTTTTTTTTTTTTTTTT
+
+OK SO THIS TIME,
+
+AS YOU KNOW I LOVE KNOWING WHAT YOUR UPTO AND WHAT ALL SO....
+
+LETS DO THIS TREND, EVERY HOUR SINCE WE WAKE UP, WE TAKE A PIC OF OURSELVESSSSSSS HEHEHHEHEHEHEHEEHEHE
+
+THIS IS APP IF YOU WANT TOOOOOO MWAHHH
+
+I LOVE YOU SOOOO MUCHHH`, link: "https://play.google.com/store/apps/details?id=com.lena.manicam", linkText: "Get the photo app" },  // 17 Dec
   { title: "A sweet one",    message: "A treat.", coupon: "One box of your favourite chocolates" },       // 18
   { title: "Day eight",      message: "Your message goes here." },                                        // 19
   { title: "Movie night",    message: "Pick the film.", coupon: "One movie night, you choose" },          // 20
