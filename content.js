@@ -88,7 +88,14 @@ LETS DO THIS TREND, EVERY HOUR SINCE WE WAKE UP, WE TAKE A PIC OF OURSELVESSSSSS
 THIS IS APP IF YOU WANT TOOOOOO MWAHHH
 
 I LOVE YOU SOOOO MUCHHH`, link: "https://play.google.com/store/apps/details?id=com.lena.manicam", linkText: "Get the photo app" },  // 17 Dec
-  { title: "A sweet one",    message: "A treat.", coupon: "One box of your favourite chocolates" },       // 18
+  { title: "Day seven",      message: `HEYYYYYY MY PRECIOUS CUTIE PATOOTIE
+
+
+ITS ANOTHER DAY WITH ANOTHER ADVENT FOR MY PRINCESS
+
+I LOVE YOU SOOOOOO MUCH MY BABY AND I LOVE PLAYING WITH YOU
+
+SO THIS TIME, LETS PLAY A GAME OF UNOOOOOOOOOO`, link: "https://scuffeduno.online", linkText: "Play UNO with me" },  // 18 Dec
   { title: "Day eight",      message: "Your message goes here." },                                        // 19
   { title: "Movie night",    message: "Pick the film.", coupon: "One movie night, you choose" },          // 20
   { title: "Day ten",        message: "Your message goes here." },                                        // 21
