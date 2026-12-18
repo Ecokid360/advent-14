@@ -96,7 +96,17 @@ ITS ANOTHER DAY WITH ANOTHER ADVENT FOR MY PRINCESS
 I LOVE YOU SOOOOOO MUCH MY BABY AND I LOVE PLAYING WITH YOU
 
 SO THIS TIME, LETS PLAY A GAME OF UNOOOOOOOOOO`, link: "https://scuffeduno.online", linkText: "Play UNO with me" },  // 18 Dec
-  { title: "Day eight",      message: "Your message goes here." },                                        // 19
+  { title: "Day eight",      message: `HEYYYYY MY CUTIE SUPER BABYYYYYY MWAH MWAH MAXING MONKEY
+
+
+IT ISSSSSSSSSSSSSSSSS ANOTHERRRRRR DAYYYY AND ANOTHER ADVENTTTTTTTTTTT
+
+
+For this Advent: You get a MOVIE NIGHT WITH YOURS TRULYYYYYYYYYYYY FOR ANY MOVIE OF YOUR OWN CHOICEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE HEHHEHEHEE
+
+MWAHHHHH I LOVE WATCHING WITH YOU HEHEH
+
+I LOVE YHOU SOOOO MUCH ANLIA MY PRECIOUS MWAH`, coupon: "One movie night, you choose" },  // 19 Dec
   { title: "Movie night",    message: "Pick the film.", coupon: "One movie night, you choose" },          // 20
   { title: "Day ten",        message: "Your message goes here." },                                        // 21
   { title: "Day eleven",     message: "Your message goes here." },                                        // 22
