@@ -107,7 +107,11 @@ For this Advent: You get a MOVIE NIGHT WITH YOURS TRULYYYYYYYYYYYY FOR ANY MOVIE
 MWAHHHHH I LOVE WATCHING WITH YOU HEHEH
 
 I LOVE YHOU SOOOO MUCH ANLIA MY PRECIOUS MWAH`, coupon: "One movie night, you choose" },  // 19 Dec
-  { title: "Movie night",    message: "Pick the film.", coupon: "One movie night, you choose" },          // 20
+  { title: "Day nine",       message: `HEYYY MY PRINCESSSS, MY BEAUTIFUL MY LOVE
+
+As you know all princesses deserve beautiful things, so here is yours!
+
+MWAHHHH`, link: "https://digibouquet.net/bouquet/25d393c2-a3b7-42f4-999c-f979c7b20991", linkText: "Open your bouquet" },  // 20 Dec
   { title: "Day ten",        message: "Your message goes here." },                                        // 21
   { title: "Day eleven",     message: "Your message goes here." },                                        // 22
   { title: "Hug voucher",    message: "Redeem any time.", coupon: "One very long hug" },                  // 23
