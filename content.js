@@ -112,7 +112,14 @@ I LOVE YHOU SOOOO MUCH ANLIA MY PRECIOUS MWAH`, coupon: "One movie night, you ch
 As you know all princesses deserve beautiful things, so here is yours!
 
 MWAHHHH`, link: "https://digibouquet.net/bouquet/25d393c2-a3b7-42f4-999c-f979c7b20991", linkText: "Open your surprise" },  // 20 Dec
-  { title: "Day ten",        message: "Your message goes here." },                                        // 21
+  { title: "Day ten",        message: `HEYYYYY PRINCESSSSSSSS, MY LOVE, MY AMAZINGGGG
+
+
+I LOVE YOU SOOOOOO MUCHHHH
+
+IT IS ANOTHER DAY AND ANOTHER ADVENT
+
+And as you know Christmass is a time of fun, SO U ARE HEREBY INVITED TO PLAY BOARD GAMES WITH MEEEEEEEEEEEEEEEEEEEEEEEEEEE`, link: "https://buddyboardgames.com/", linkText: "Play board games with me" },  // 21 Dec
   { title: "Day eleven",     message: "Your message goes here." },                                        // 22
   { title: "Hug voucher",    message: "Redeem any time.", coupon: "One very long hug" },                  // 23
   { title: "Christmas Eve",  message: "Your message goes here." },                                        // 24
