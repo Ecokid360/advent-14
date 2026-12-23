@@ -134,7 +134,13 @@ I LOVE YOUUUUUU SOOOOOOOOO MUCHHHHHHHHH
 ITS ANOTHER DAY AND ANOTHER ADVENTTTTTTTTT,
 
 Since we both love drawing and silly stuff, LETS PLAY SOME GARTIC PHONE!!!!!!!`, link: "https://garticphone.com/", linkText: "Play Gartic Phone with me" },  // 23 Dec
-  { title: "Christmas Eve",  message: "Your message goes here." },                                        // 24
+  { title: "Christmas Eve",  message: `HEYYYY MY PRINCESSSSSS MY LOVE
+
+I LOVE YOU SOOOOO MUCHHHHHHH
+
+Laughter is the best medicine, so Making it more fun, LETS DO A TRY NOT TO LAUGH CHALLENEGE RAHHHHHH
+
+MWAHHHHHHHHHHHHHHHHHHHHHHHHHHHHH` },  // 24 Dec
   { title: "Merry Christmas, my love", message: "Your Christmas letter goes here.", photo: "photos/christmas.jpg" }, // 25
 ];
 // ==============================================
