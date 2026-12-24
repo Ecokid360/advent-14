@@ -1,6 +1,6 @@
 // Locks, gifts, letters, monkey and notes. Art comes from art.js, motion from fx.js.
 const ANNIVERSARY = 4, CHRISTMAS = 13;  // gift positions, counting from 0
-const unlockAt = i => new Date(2026, 11, 12 + i);  // midnight on her device
+const unlockAt = i => new Date(2026, 11, 12 + i, i === CHRISTMAS ? 6 : 0);  // midnight on her device, 6 am for Christmas
 const isOpen = (i, now) => now >= unlockAt(i);
 
 // ?today=2026-12-20 previews a date, only when run from your own computer
@@ -12,7 +12,7 @@ if (local) {
   console.assert(!isOpen(0, new Date(2026, 11, 11, 23, 59)), "gift 1 early");
   console.assert(isOpen(0, new Date(2026, 11, 12)), "gift 1 midnight");
   console.assert(!isOpen(ANNIVERSARY, new Date(2026, 11, 15, 23, 59)) && isOpen(ANNIVERSARY, new Date(2026, 11, 16)), "16 Dec");
-  console.assert(isOpen(CHRISTMAS, new Date(2026, 11, 25)) && DAYS.length === 14, "25 Dec");
+  console.assert(!isOpen(CHRISTMAS, new Date(2026, 11, 25, 5, 59)) && isOpen(CHRISTMAS, new Date(2026, 11, 25, 6)) && DAYS.length === 14, "25 Dec 6 am");
 }
 
 const $ = id => document.getElementById(id);
@@ -55,8 +55,8 @@ function render() {
     door.classList.toggle("locked", !open);
     door.classList.toggle("ready", open && !seen);
     door.classList.toggle("seen", seen);
-    const days = Math.ceil((unlockAt(i) - today) / 86400000);
-    const text = seen ? "Opened" : open ? "Open me" : days <= 1 ? "Tomorrow" : `In ${days} days`;
+    const days = Math.round((unlockAt(i) - today) / 86400000);
+    const text = seen ? "Opened" : open ? "Open me" : days < 1 ? "At 6 am" : days === 1 ? "Tomorrow" : `In ${days} days`;
     const extra = i === ANNIVERSARY ? "Seven months · " : i === CHRISTMAS ? "Christmas Day · " : "";
     const state = door.querySelector(".state");
     if (state.textContent !== extra + text) {
@@ -126,6 +126,11 @@ function showLetter(i) {
     card.append(el("iframe", { className: "player", title: "Song", allow: "autoplay; encrypted-media", allowFullscreen: true,
       src: `https://www.youtube-nocookie.com/embed/${day.youtube}?autoplay=1&playsinline=1&rel=0` }));
   }
+  if (day.audio) {  // starts as the letter opens; the controls are there if her phone blocks that
+    const audio = el("audio", { className: "voice", src: day.audio, controls: true });
+    card.append(audio);
+    audio.play().catch(() => {});
+  }
   if (day.link) {
     const link = el("a", { className: "record", href: day.link, target: "_blank", rel: "noopener" });
     link.append(el("span", { className: "disc", ariaHidden: "true" }), el("span", { textContent: day.linkText || "Open" }));
@@ -133,7 +138,7 @@ function showLetter(i) {
   }
   card.append(el("button", { type: "button", className: "btn", textContent: "Fold it back up", onclick: () => box.close() }));
   box.replaceChildren(card);
-  box.addEventListener("close", () => box.replaceChildren(), { once: true });  // folding the letter also stops its song
+  box.addEventListener("close", () => { box.querySelector("audio")?.pause(); box.replaceChildren(); }, { once: true });  // folding the letter also stops its song
   box.showModal();
   box.scrollTop = 0;
   // Above the open letter; the big days get three waves

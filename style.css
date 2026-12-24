@@ -111,6 +111,7 @@ dialog { border: 0; color: var(--ink); }
 .disc { width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle, var(--cream) 0 3px, var(--coral) 4px 11px, #0000 12px),
   conic-gradient(#111, #444, #111, #444, #111); animation: spin 3s linear infinite; }
 @keyframes spin { to { rotate: 1turn; } }
+.voice { display: block; width: 100%; margin-top: 20px; }
 .player { display: block; width: 100%; aspect-ratio: 16 / 9; min-height: 200px; margin-top: 20px; border: 0; border-radius: 14px; background: #000; box-shadow: 0 10px 24px #3a144055; }
 .letter .btn { margin-top: 24px; }
 

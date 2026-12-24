@@ -19,7 +19,7 @@ const NOTES = ["I love you, Monkey.", "You are my favourite person.", "Thinking 
   "You make December brighter.", "Sending you one very big hug.", "Still have a crush on you."];
 
 // One entry per gift, 12 Dec to 25 Dec.
-// Optional on any gift:  photo: "photos/us.jpg"   link: "https://..."   linkText: "Play our song"   coupon: "One movie night"   youtube: "VIDEO_ID" (plays when the gift opens)
+// Optional on any gift:  photo: "photos/us.jpg"   link: "https://..."   linkText: "Play our song"   coupon: "One movie night"   youtube: "VIDEO_ID"   audio: "audio/clip.m4a" (both play when the gift opens)
 const DAYS = [
   { title: "Day one",        message: `HAIIIII ANLIA, MY BABY, Welcome to DECEMBER!!!!
 
@@ -141,6 +141,12 @@ I LOVE YOU SOOOOO MUCHHHHHHH
 Laughter is the best medicine, so Making it more fun, LETS DO A TRY NOT TO LAUGH CHALLENEGE RAHHHHHH
 
 MWAHHHHHHHHHHHHHHHHHHHHHHHHHHHHH` },  // 24 Dec
-  { title: "Merry Christmas, my love", message: "Your Christmas letter goes here.", photo: "photos/christmas.jpg" }, // 25
+  { title: "Merry Christmas, my love", message: `MERRY CHRISTMAS MY MONKEY
+
+Have a wonderful Christmas Day ahead with LOTS OF JOY AND FUNNN, I love you so much and you mean so much to me. Though I dont celebrate Christmas, I wish you a merry Christmas and I WANT TO CELEBRATE IT WITH YOU
+
+I LOVE SOOOOO MUCHHHHHHHHHHH MWAH
+
+(idk how christmas cards acc go like)`, photo: "photos/christmas.jpg", audio: "audio/christmas.m4a" },  // 25 Dec, opens at 6 am
 ];
 // ==============================================
