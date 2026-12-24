@@ -84,6 +84,19 @@ main h2 { margin-bottom: 20px; font: 700 clamp(1.5rem, 6vw, 2.2rem) var(--displa
 .btn.ghost { color: var(--snow); border: 1px solid #ffffff55; background: #120a2e99; box-shadow: none; }
 #replay { margin-top: 34px; }
 
+/* ---- The monkey unwraps the Christmas present ---- */
+#unwrap { width: 100%; height: 100%; height: 100dvh; max-width: none; max-height: none; padding: 0; overflow: hidden; background: transparent; }
+#unwrap[open] { display: grid; place-items: center; }
+#unwrap::backdrop { background: #0c0620e6; backdrop-filter: blur(6px); }
+.scene { position: relative; width: min(94vw, 70vh, 520px); aspect-ratio: 1; }
+.scene .art-present { position: absolute; left: 17.5%; bottom: 5%; width: 65%; height: auto; }
+.helper { position: absolute; top: 0; left: 0; width: 34%; transform-origin: 50% 100%; }
+.helper svg { display: block; width: 100%; height: auto; transform-origin: 50% 100%; }
+.p-lid, .p-torn, .p-bow { transform-origin: 100px 110px; }
+.p-all { transform-origin: 100px 172px; }
+.scene.popped .g-light { opacity: 1; }
+.scene .g-seam { opacity: 0; }
+
 /* ---- Letter ---- */
 dialog { border: 0; color: var(--ink); }
 #gift { margin: auto; width: min(94vw, 460px); max-width: none; max-height: 92vh; padding: 44px 8px 12px; overflow: auto; overscroll-behavior: contain; background: transparent; }
@@ -132,7 +145,7 @@ dialog { border: 0; color: var(--ink); }
 #start { margin-top: 18px; animation: beat 1.6s ease-in-out infinite; }
 @keyframes float { 50% { translate: 0 -12px; } }
 @keyframes beat { 50% { scale: 1.06; } }
-#skip { position: absolute; z-index: 2; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); padding: 8px 20px; }
+#skip, #unwrap .btn { position: absolute; z-index: 2; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); padding: 8px 20px; }
 
 @media (prefers-reduced-motion: reduce) {
   .door, .letter, .seal, .disc, #bubble, #note, #gateArt, #start { animation: none !important; transition: none !important; }

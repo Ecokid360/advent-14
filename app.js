@@ -95,17 +95,106 @@ function openDoor(i) {
   if (first) { opened.push(i); store.set("advent-opened", opened); }
 
   opening = true;
+  const voice = DAYS[i].audio && new Audio(DAYS[i].audio);
+  if (voice) {  // phones only allow sound from a tap, so start it silently now and turn it up with the letter
+    voice.muted = true;
+    voice.play().catch(() => {});
+  }
+  if (i === CHRISTMAS && !FX.calm) {
+    unwrap(DAYS[i].photo).catch(() => {}).then(() => {  // whatever happens, she gets her letter
+      opening = false;
+      showLetter(i, voice);
+      render();
+    });
+    return;
+  }
   door.classList.add("opening");
   FX.burst({ ...centreOf(door), count: special ? 140 : 60, power: special ? 1.5 : 1 });
   setTimeout(() => {
     opening = false;
     door.classList.remove("opening");
-    showLetter(i);
+    showLetter(i, voice);
     render();
   }, FX.calm ? 0 : 750);
 }
 
-function showLetter(i) {
+// The monkey hops in, pulls off the bow, tears the paper and pops the lid. Positions are on a 400 x 400 stage.
+async function unwrap(photo) {
+  const box = $("unwrap"), scene = el("div", { className: "scene" });
+  if (photo) new Image().src = photo;  // ready by the time the letter opens
+  scene.innerHTML = Art.present() + `<div class="helper">${Art.monkey()}</div>`;
+  box.replaceChildren(scene, el("button", { type: "button", className: "btn ghost", textContent: "Skip", onclick: () => box.close() }));
+  const closed = new Promise(done => box.addEventListener("close", done, { once: true }));
+  box.showModal();
+
+  const unit = scene.clientWidth / 400, helper = scene.querySelector(".helper"), body = helper.firstElementChild;
+  const part = name => scene.querySelector(name), torn = scene.querySelectorAll(".p-torn");
+  const move = (node, frames, duration, easing = "ease-out") => node.animate(frames, { duration, easing, fill: "forwards" }).finished;
+  const wait = ms => new Promise(done => setTimeout(done, ms));
+  const spray = (x, y, count, power = .6) => {
+    const r = scene.getBoundingClientRect();
+    if (box.open) FX.burst({ x: r.left + x * unit, y: r.top + y * unit, count, power });
+  };
+  let x = -90, y = 376;
+  const pose = (px, py, sx = 1, sy = 1) => ({ transform: `translate(${px * unit}px, ${py * unit}px) translate(-50%, -100%) scale(${sx}, ${sy})` });
+  helper.style.transform = pose(x, y).transform;
+  async function jump(toX, toY, height, ms) {
+    const frames = [pose(x, y, 1.12, .86)];
+    for (let n = 1; n < 12; n++) {
+      const t = n / 12;
+      frames.push(pose(x + (toX - x) * t, y + (toY - y) * t - 4 * height * t * (1 - t), .95, 1.07));
+    }
+    frames.push(pose(toX, toY, 1.14, .84), pose(toX, toY));
+    [x, y] = [toX, toY];
+    helper.classList.add("is-jumping");
+    await move(helper, frames, ms, "linear");
+    helper.classList.remove("is-jumping");
+  }
+  async function tear(n, side) {
+    helper.classList.add("is-jumping");
+    move(body, [{ transform: "none" }, { transform: `rotate(${side * 16}deg)` }, { transform: `rotate(${side * -14}deg)` }, { transform: "none" }], 420);
+    await wait(150);
+    spray(200 - side * 45, n === 0 || n === 1 ? 250 : 320, 14, .45);
+    move(torn[n], [{ transform: "none", opacity: 1 }, { transform: `translate(${side * -14}px, -10px) rotate(${side * -14}deg)`, opacity: 1, offset: .3 },
+      { transform: `translate(${side * -150}px, ${n < 2 ? -70 : 50}px) rotate(${side * -150}deg) scale(.6)`, opacity: 0 }], 750);
+    await wait(280);
+    helper.classList.remove("is-jumping");
+  }
+
+  async function play() {
+    move(part(".art-present"), [{ transform: "translateY(-120%) rotate(-8deg)" }, { transform: "none", offset: .7 }, { transform: "translateY(-5%)", offset: .85 }, { transform: "none" }], 700, "ease-in");
+    await wait(450);
+    await jump(-10, 376, 60, 380);
+    await jump(68, 376, 60, 420);
+    await jump(203, 240, 110, 560);  // up onto the lid
+    move(part(".p-bow"), [{ transform: "none" }, { transform: "rotate(-9deg) scale(1.08, .95)" }, { transform: "rotate(9deg) scale(.95, 1.1)" }, { transform: "none" }], 480);
+    await move(body, [{ transform: "none" }, { transform: "scale(1.12, .84)" }, { transform: "scale(1.12, .84) rotate(-5deg)" }, { transform: "scale(.95, 1.08)" }], 480);
+    spray(203, 230, 30);
+    move(part(".p-bow"), [{ transform: "none", opacity: 1 }, { transform: "translate(70px, -190px) rotate(220deg)", opacity: 0 }], 800);
+    move(part(".p-ribbon"), [{ opacity: 1 }, { opacity: 0 }], 250);
+    move(body, [{ transform: "none" }, { transform: "none" }], 1);
+    await jump(66, 376, 50, 480);
+    await tear(0, 1);
+    await jump(336, 376, 190, 560);
+    await tear(1, -1);
+    await tear(2, -1);
+    await jump(66, 376, 190, 560);
+    await tear(3, 1);
+    helper.classList.add("is-jumping");  // arms up, waiting for the lid
+    await move(part(".p-all"), [0, -2, 2, -3, 3, -3, 3, 0].map(turn => ({ transform: `rotate(${turn}deg)` })), 520, "linear");
+    scene.classList.add("popped");
+    spray(205, 230, 140, 1.4);
+    move(part(".p-lid"), [{ transform: "none", opacity: 1 }, { transform: "translate(40px, -210px) rotate(50deg)", opacity: 0 }], 800);
+    await jump(66, 376, 45, 420);
+    helper.classList.add("is-jumping");
+    await wait(450);
+  }
+  await Promise.race([play(), closed, wait(12000)]);
+  if (box.open) box.close();
+  box.replaceChildren();
+}
+
+function showLetter(i, voice) {
   const day = DAYS[i], box = $("gift");
   const card = el("article", { className: "letter " + kindOf(i) });
   const seal = el("div", { className: "seal" });
@@ -126,10 +215,10 @@ function showLetter(i) {
     card.append(el("iframe", { className: "player", title: "Song", allow: "autoplay; encrypted-media", allowFullscreen: true,
       src: `https://www.youtube-nocookie.com/embed/${day.youtube}?autoplay=1&playsinline=1&rel=0` }));
   }
-  if (day.audio) {  // starts as the letter opens; the controls are there if her phone blocks that
-    const audio = el("audio", { className: "voice", src: day.audio, controls: true });
-    card.append(audio);
-    audio.play().catch(() => {});
+  if (voice) {  // the controls are there if her phone blocks autoplay
+    Object.assign(voice, { className: "voice", controls: true, currentTime: 0, muted: false });
+    card.append(voice);
+    voice.play().catch(() => {});
   }
   if (day.link) {
     const link = el("a", { className: "record", href: day.link, target: "_blank", rel: "noopener" });

@@ -287,6 +287,7 @@
       case 'grand': return [36, 36, b(36, 36) + '<path d="' + star5(9, 9.6, 5.6, 2.3) + star5(27, 27.6, 3.6, 1.5) + '" fill="#ffc857"/>' +
         '<circle cx="27" cy="9" r="1.4" fill="#ffe6a3"/><circle cx="9" cy="27" r="1.2" fill="#4fe3b5"/><circle cx="18" cy="18" r=".8" fill="#fff"/>'];
       case 'argyle': return [20, 30, b(20, 30) + '<path d="M10 0L20 15L10 30L0 15Z" fill="#7b45ad"/><path d="M0 0L20 30M20 0L0 30" stroke="#ffc857" stroke-width=".8" stroke-dasharray="2 1.6"/>'];
+      case 'plain': return [16, 16, b(16, 16)];
       default: return [16, 16, b(16, 16) + '<path d="M0 0A8 8 0 0 0 16 0M-8 8A8 8 0 0 0 8 8M8 8A8 8 0 0 0 24 8" fill="none" stroke="#d9952c" stroke-width="1.2"/>' +
         '<path d="M2.5 1A5.6 5.6 0 0 0 13.5 1M-5.5 9A5.6 5.6 0 0 0 5.5 9M10.5 9A5.6 5.6 0 0 0 21.5 9" fill="none" stroke="#fff2c9" stroke-width="1"/>'];
     }
@@ -597,6 +598,33 @@
     return svg('art-gift art-gift--grand', '0 0 360 200', body, null, '--lid-o:' + r1(big.pivot[0]) + 'px ' + r1(big.pivot[1]) + 'px');
   }
 
+  // The Christmas present in layers the monkey can take apart: cardboard box, four torn pieces of paper, ribbon, bow
+  function present() {
+    var I = ids(), k = I.k, u = I.u, kx = .58, ky = .5;
+    var green = { base: '#0f5c55', pat: 'grand', rib: ['#fff1c2', '#ffc857', '#b97a1c'] }, card = { base: '#c98f58', pat: 'plain', rib: green.rib };
+    var defs = '';
+    function layer(name, wrap, rw) {
+      var n = k + name;
+      defs += wrapDefs(n, wrap, kx, ky) + ribbonDefs(n, wrap.rib) + shadeDefs(n);
+      return wrappedBox({ k: n, u: function (x) { return 'url(#' + n + x + ')'; }, ox: 28, oy: 170, W: 112, H: 74, D: 46, kx: kx, ky: ky, lidT: 20, lidO: 5, lidOv: 13, rw: rw, wrap: wrap });
+    }
+    var plain = layer('c', card, 0), paper = layer('p', green, 0), tied = layer('t', green, 17);
+    function cu(x) { return 'url(#' + k + 'c' + x + ')'; }
+    function tu(x) { return 'url(#' + k + 't' + x + ')'; }
+    var up = [[98, 40], [92, 58], [103, 72], [94, 88], [105, 104], [98, 120]], down = [[98, 120], [90, 134], [104, 150], [93, 166], [100, 190]];
+    var left = [[0, 118], [24, 126], [44, 112], [64, 128], [82, 114], [98, 120]], right = [[98, 120], [118, 130], [136, 112], [156, 128], [176, 114], [200, 122]];
+    var torn = [[[0, 40]].concat(up, left.slice().reverse()), up.concat(right, [[200, 40]]), right.slice().reverse().concat(down, [[200, 190]]), left.concat(down, [[0, 190]])];
+    defs += '<g id="' + k + 'paper">' + paper.box + paper.lid + '</g>' + torn.map(function (p, i) { return '<clipPath id="' + k + 'torn' + i + '"><path d="' + poly(p) + '"/></clipPath>'; }).join('');
+    var t = plain.top;
+    return svg('art-gift art-present', '0 0 200 190', '<defs>' + defs + '</defs>' +
+      '<ellipse cx="102" cy="172" rx="92" ry="15" fill="' + cu('shadow') + '"/>' +
+      '<g class="p-all">' + plain.box + '<path d="' + heartPath(84, 134, 13) + '" fill="#a3123f" opacity=".75"/>' +
+      lightLayer(cu, plain.mouth, plain.seam, 70, 120) + '<g class="p-lid">' + plain.lid + '</g>' +
+      torn.map(function (p, i) { return '<g class="p-torn"><g clip-path="' + u('torn' + i) + '"><use href="#' + k + 'paper"/></g></g>'; }).join('') +
+      '<g class="p-ribbon">' + tied.box + tied.lid + '</g>' +
+      '<g class="p-bow">' + bowMarkup(tu, t[0], t[1] - 2, 1) + '</g></g>');
+  }
+
   function gift(variant, kind) {
     if (kind === 'heart') return heartGift();
     if (kind === 'grand') return grandGift();
@@ -716,5 +744,5 @@
       '<path d="M50 71C24 54 27 34 40 33q7 0 10 8q3-8 10-8c13 1 16 21-10 38z" fill="#ffc857"/><path d="M36 44q1-7 8-7" fill="none" stroke="#fff6d8" stroke-width="3" stroke-linecap="round"/>');
   }
 
-  window.Art = { monkey: monkey, tree: tree, gift: gift, backdrop: backdrop, vine: vine, seal: seal, icon: icon };
+  window.Art = { monkey: monkey, tree: tree, gift: gift, present: present, backdrop: backdrop, vine: vine, seal: seal, icon: icon };
 })();
